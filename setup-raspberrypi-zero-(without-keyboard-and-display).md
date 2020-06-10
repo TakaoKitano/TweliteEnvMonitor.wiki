@@ -28,9 +28,11 @@ network={
         psk=15d00a7bda49b4db6f7b94b8baerasf448c8825777d7f9b8b00024246981ca97b4e0
 }
 ```
-で表示された内容を /etc/wpa_supplicant/wpa_supplicant.conf に追加する
+で表示された内容を /etc/wpa_supplicant/wpa_supplicant.conf に追加する myssid, mypassphrase は case-sensible な本物に置き換える
+```
 pi@raspberrypi:~$ sudo vi /etc/wpa_supplicant/wpa_supplicant.conf 
 ```
+
 raspi-config -> Interfacing Options -> ssh で ssh を enable にしてリブート
 
 
