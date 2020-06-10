@@ -118,9 +118,45 @@ sudo systemctl start env_monitor.service
 ```
 
 ### ambient.io へのデータアップロードスクリプト
+1分間に一度起動するように設定。
+アップロードしたデータは https://ambidata.io/ch/channel.html?id=チャンネルID でみることが出来る
+
 ```
 $ crontab -e 
 * * * * * /home/pi/TweliteEnvMonitor/pubambient.py >/dev/null 2>&1
+```
+
+## syslog への書き込みを減らす
+
+しばらく動かしてみて、うまくいっているようならば、RULES 以降の kern 以外のログは全部消す！
+
+```
+$ sudo vi /etc/rsyslog.conf
+$ cat /etc/rsyslog.conf
+
+###############
+#### RULES ####
+###############
+
+#
+# First some standard log files.  Log by facility.
+#
+#auth,authpriv.*                 /var/log/auth.log　　＜＝コメントアウト
+*.*;auth,authpriv.none          -/var/log/syslog　　　＜＝コメントアウト
+#cron.*                         /var/log/cron.log　　＜＝コメントアウト
+#daemon.*                       -/var/log/daemon.log　＜＝コメントアウト
+kern.*                          -/var/log/kern.log
+#lpr.*                          -/var/log/lpr.log　　＜＝コメントアウト
+#mail.*                         -/var/log/mail.log　＜＝コメントアウト
+#user.*                         -/var/log/user.log　＜＝コメントアウト
+
+#
+# Logging for the mail system.  Split it up so that
+# it is easy to write scripts to parse these files.
+#
+#mail.info                      -/var/log/mail.info　＜＝コメントアウト
+#mail.warn                      -/var/log/mail.warn　＜＝コメントアウト
+#mail.err                       /var/log/mail.err　　＜＝コメントアウト
 ```
 
 
