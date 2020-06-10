@@ -62,6 +62,26 @@ locale: en_US.UFT-8 （この変更は少し時間がかかる）
 timezone: Asia/Tokyo
 keyboard layout: English (US)
 ```
-## 
+## tmpfs 設定
+
+SD カードへの書き込みを減らすために、/tmp, /var/tmp を tmpfs にする。/var/log はどうするか悩むが、トラブルシューティングの際にログが消えるのは面倒なので tmpfs 化はやめておく。
+
+/etc/fstab に以下を追加してリブート。リブート後に df コマンドで確認。
+```
+tmpfs  /tmp           tmpfs defaults,size=32m,noatime,mode=1777 0 0
+tmpfs  /var/tmp       tmpfs defaults,size=32m,noatime,mode=1777 0 0
+```
+## git 設定
+
+MONOSTICK からデータを読んで、クラウドへアップロードするスクリプトを github から取得するため、git が必要。
+python3-serial もこのタイミングで取得しておく。
+
+```
+sudo apt-get update
+sudo apt-get install git
+sudo apt-get install python3-serial
+sudo apt-get install python3-request
+git clone https://github.com/TakaoKitano/TweliteEnvMonitor.git
+```
 
 
