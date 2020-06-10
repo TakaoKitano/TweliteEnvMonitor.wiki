@@ -33,7 +33,10 @@ network={
 pi@raspberrypi:~$ sudo vi /etc/wpa_supplicant/wpa_supplicant.conf 
 ```
 
-raspi-config -> Interfacing Options -> ssh で ssh を enable にしてリブート
+* sudo raspi-config -> Interfacing Options -> ssh で ssh を enable
+* /home/pi/.ssh/authorized_keys 作成。パーミッションを変更
+* sudo raspi-config -> Network で hostname 設定、リブート
+
 
 
 
