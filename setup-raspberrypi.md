@@ -1,5 +1,67 @@
-raspberrypi setup
+# setup raspberrypi
 
-## prepare SD card
+MONOSTICK を挿して、子機センサーからの温度・湿度情報を集約、クラウドへアップロードするためのホストマシン。
+Linux であればほぼなんでも構わないが、24時間常時起動が必要なので、イニシャルコスト・ランニングコスト、情報の得やすさを考えると raspberry pi が最適の選択となる。
+
+## SD card 作成
+
+デフォルトで GUI を含まない、Raspberry Pi OS (32-bit) Lite　Minimal image based on Debian Buster を SD カードにコピーする。最小で 4GBのカードでいいが、長期的にログが蓄積されていくことを考えて 32GB のカードを選択。
+
+[https://www.raspberrypi.org/downloads/raspberry-pi-os/](https://www.raspberrypi.org/downloads/raspberry-pi-os/)
 
 ![](https://github.com/TakaoKitano/TweliteEnvMonitor/blob/master/images/Win32DiskImager.png?raw=true)
+
+## step by step setup
+
+負荷的に最新モデルは不要なので、Raspberry Pi 3 Model B+ 1GB memory を採用。ただし今回の実装では Wifi, Bluetooth は使わない。（無線だとトラブルの際の切り分けが面倒）
+
+* SD card
+* USB keyboard
+* LAN cable (DHCPサーバー環境のルーターに接続）
+* HDMI display
+* 電源
+
+を接続して、起動。
+
+## ssh
+
+HDMI display, keyboard 無しでゆくために、真っ先に SSH を設定する。username pi, 初期パスワード raspberry でログインしたら、sudo raspi-config で、Interfacing Options -> SSH で SSH を enable に設定 ifconfig でアドレスを確認しておく
+
+## パスワード変更
+
+LAN経由でログイン可能になったので、セキュリティ確保のため、パスワードを変更しておく。
+ssh client でログイン。passwd コマンドでパスワードを変更。 (k...2..0) 
+
+## ssh public key 設定
+
+.ssh/authorized_keys に public key を設定。パーミッションの設定をたまにうっかりする。
+
+```
+pi@raspberrypi:~ $ ls -la .ssh
+total 12
+drwx------ 2 pi pi 4096 Jun 10 08:37 .
+drwxr-xr-x 4 pi pi 4096 Jun 10 08:37 ..
+-rw------- 1 pi pi  393 Jun 10 08:36 authorized_keys
+```
+
+手元の id_rsa を使ってログインできるかどうか確認する。これでログインできれば、これ以降はUSBキーボード、ディスプレイが不要になる。
+
+## ホスト名の変更
+
+デフォルトのホスト名 raspberrypi はちょっと長い、名前がぶつかるとヤダということで、変更。
+```
+$ sudo raspi-config
+```
+Network Options -> Hostname で rp に変更。/etc/host, /etc/hostname が変わっていることを確認。いったんリブート。これ以降 rp.local でアクセスできるようになる。
+
+## locale 変更
+
+sudo raspi-config -> Localisation Options で表示されるメニューを全て変更. locale の変更のあとリブートして変更を確認。
+```
+locale: en_US.UFT-8 （この変更は少し時間がかかる）
+timezone: Asia/Tokyo
+keyboard layout: English (US)
+```
+## 
+
+
