@@ -80,8 +80,48 @@ python3-serial もこのタイミングで取得しておく。
 sudo apt-get update
 sudo apt-get install git
 sudo apt-get install python3-serial
-sudo apt-get install python3-request
-git clone https://github.com/TakaoKitano/TweliteEnvMonitor.git
+sudo apt-get install vim
 ```
+
+## スクリプト設定
+
+### github から取得
+```
+$ cd /home/pi
+$ git clone https://github.com/TakaoKitano/TweliteEnvMonitor.git
+```
+
+### web/master.json 設定
+```
+$ cd TweliteEnvMonitor/web
+$ ln -s /var/tmp/master.json
+```
+
+### channels.json を編集
+```
+cd TweliteEnvMonitor/web
+mv channels.json.sample channels.json
+vi channels.json
+```
+
+### systemd 設定ファイル
+
+システム起動時にスクリプトが自動的に起動するように systemd 設定を行っておく
+```
+cd /etc/systemd/system
+sudo ln -s /home/pi/TweliteEnvMonitor/env_monitor.service
+sudo ln -s /home/pi/TweliteEnvMonitor/http_server.service
+sudo systemctl enable http_server.service
+sudo systemctl enable env_monitor.service
+sudo systemctl start http_server.service
+sudo systemctl start env_monitor.service 
+```
+
+### ambient.io へのデータアップロードスクリプト
+```
+$ crontab -e 
+* * * * * /home/pi/TweliteEnvMonitor/pubambient.py >/dev/null 2>&1
+```
+
 
 
