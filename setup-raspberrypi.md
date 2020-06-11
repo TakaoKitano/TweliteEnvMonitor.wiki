@@ -56,7 +56,7 @@ $ sudo raspi-config
 ```
 Network Options -> Hostname で rp に変更。/etc/host, /etc/hostname が変わっていることを確認。いったんリブート。これ以降 rp.local でアクセスできるようになる。
 
-## locale 変更
+## locale, timezone 変更
 
 sudo raspi-config -> Localisation Options で表示されるメニューを全て変更. locale の変更のあとリブートして変更を確認。
 ```
