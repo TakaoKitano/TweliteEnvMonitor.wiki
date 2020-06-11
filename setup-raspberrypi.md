@@ -23,6 +23,8 @@ Linux であればほぼなんでも構わないが、24時間常時起動が必
 
 を接続して、起動。
 
+USB-UART 変換ケーブルがある場合は、https://github.com/TakaoKitano/TweliteEnvMonitor/wiki/setup-raspberrypi を参照してシリアルコンソールを接続
+
 ## ssh
 
 HDMI display, keyboard 無しでゆくために、真っ先に SSH を設定する。username pi, 初期パスワード raspberry でログインしたら、sudo raspi-config で、Interfacing Options -> SSH で SSH を enable に設定 ifconfig でアドレスを確認しておく
