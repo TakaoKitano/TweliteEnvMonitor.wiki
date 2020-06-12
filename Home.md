@@ -18,6 +18,9 @@ https://mono-wireless.com/jp/products/MoNoStick/index.html
 ## ホストマシン
 親機の MONOSTICK と USB接続するホストマシン。RaspberryPi3 Linux
 
+[setup-raspberrypi3-model-B](setup-raspberrypi3-model-B)
+
+
 ## クラウド データ可視化、保存
 
 https://ambidata.io/
