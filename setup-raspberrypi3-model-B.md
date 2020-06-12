@@ -5,7 +5,7 @@ Linux であればほぼなんでも構わないが、24時間常時起動が必
 
 ## SD card 作成
 
-デフォルトで GUI を含まない、Raspberry Pi OS (32-bit) Lite　Minimal image based on Debian Buster を SD カードにコピーする。最小で 4GBのカードでいいが、長期的にログが蓄積されていくことを考えて 32GB のカードを選択。
+デフォルトで GUI を含まない、Raspberry Pi OS (32-bit) Lite　Minimal image based on Debian Buster を SD カードにコピーする。最小で 4GBのカードでいいが、長期的にログが蓄積されていくことを考えて 32GB のカードを選択。Win32DiskImager は起動時に最初に見つけた外付けドライブがデフォルトの書き込み先になっているので、注意が必要。
 
 [https://www.raspberrypi.org/downloads/raspberry-pi-os/](https://www.raspberrypi.org/downloads/raspberry-pi-os/)
 
