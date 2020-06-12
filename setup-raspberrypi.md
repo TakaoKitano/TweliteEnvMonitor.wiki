@@ -80,9 +80,18 @@ python3-serial もこのタイミングで取得しておく。
 
 ```
 sudo apt-get update
-sudo apt-get install git
-sudo apt-get install python3-serial
-sudo apt-get install vim
+sudo apt-get install -y git
+sudo apt-get install -y vim
+```
+
+## 制御スクリプトで使うライブラリをインストール
+
+* python3-serial : シリアルポートアクセス (MONOSTICK 接続）
+* python3-rpi.gpio : シャットダウンボタン制御の GPIO アクセスのため
+
+```
+sudo apt-get install -y python3-serial
+sudo apt-get install -y python3-rpi.gpio
 ```
 
 ## スクリプト設定
@@ -109,14 +118,36 @@ vi channels.json
 ### systemd 設定ファイル
 
 システム起動時にスクリプトが自動的に起動するように systemd 設定を行っておく
+register_services.sh というスクリプトを実行する。
+
 ```
+$ cd TweliteEnvMonitor/service
+$ cat register_services.sh
+#!/bin/bash
+set -x
 cd /etc/systemd/system
-sudo ln -s /home/pi/TweliteEnvMonitor/env_monitor.service
-sudo ln -s /home/pi/TweliteEnvMonitor/http_server.service
-sudo systemctl enable http_server.service
+sudo ln -sf /home/pi/TweliteEnvMonitor/service/env_monitor.service
+sudo ln -sf /home/pi/TweliteEnvMonitor/service/http_server.service
+sudo ln -sf /home/pi/TweliteEnvMonitor/service/shutdown_button.service
 sudo systemctl enable env_monitor.service
-sudo systemctl start http_server.service
-sudo systemctl start env_monitor.service 
+sudo systemctl enable http_server.service
+$ ./register_services.sh
+```
+register_services.sh の実行結果は次のようになる。
+
+```
++ cd /etc/systemd/system
++ sudo ln -sf /home/pi/TweliteEnvMonitor/service/env_monitor.service
++ sudo ln -sf /home/pi/TweliteEnvMonitor/service/http_server.service
++ sudo ln -sf /home/pi/TweliteEnvMonitor/service/shutdown_button.service
++ sudo systemctl enable env_monitor.service
+Removed /etc/systemd/system/multi-user.target.wants/env_monitor.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/env_monitor.service → /home/pi/TweliteEnvMonitor/service/env_monitor.service.
++ sudo systemctl enable http_server.service
+Removed /etc/systemd/system/multi-user.target.wants/http_server.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/http_server.service → /home/pi/TweliteEnvMonitor/service/http_server.service.
++ sudo systemctl enable shutdown_button.service
+Created symlink /etc/systemd/system/multi-user.target.wants/shutdown_button.service → /home/pi/TweliteEnvMonitor/service/shutdown_button.service.
 ```
 
 ### ambient.io へのデータアップロードスクリプト
