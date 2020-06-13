@@ -34,7 +34,7 @@ HDMI display, keyboard 無しでゆくために、真っ先に SSH を設定す�
 LAN経由でログイン可能になったので、セキュリティ確保のため、パスワードを変更しておく。
 ssh client でログイン。passwd コマンドでパスワードを変更。 (k...2..0) 
 
-## ssh public key 設定
+## ssh public key 設定, private git アクセス用の id_rsa をコピー
 
 .ssh/authorized_keys に public key を設定。パーミッションの設定をたまにうっかりする。
 
@@ -44,6 +44,7 @@ total 12
 drwx------ 2 pi pi 4096 Jun 10 08:37 .
 drwxr-xr-x 4 pi pi 4096 Jun 10 08:37 ..
 -rw------- 1 pi pi  393 Jun 10 08:36 authorized_keys
+-rw------- 1 pi pi 3243 Jun 13 12:14 id_rsa
 ```
 
 手元の id_rsa を使ってログインできるかどうか確認する。これでログインできれば、これ以降はUSBキーボード、ディスプレイが不要になる。
@@ -96,23 +97,12 @@ sudo apt-get install -y python3-rpi.gpio
 
 ## スクリプト設定
 
-### github から取得
+### github からスクリプトを取得、private git から channels.json を取得
 ```
 $ cd /home/pi
 $ git clone https://github.com/TakaoKitano/TweliteEnvMonitor.git
-```
-
-### web/master.json 設定
-```
-$ cd TweliteEnvMonitor/web
-$ ln -s /var/tmp/master.json
-```
-
-### channels.json を編集
-```
-cd TweliteEnvMonitor/web
-mv channels.json.sample channels.json
-vi channels.json
+$ cd TweliteEnvMonitor 
+$ git clone git@github.com:TakaoKitano/TweliteEnvMonitorConfiguration.git config
 ```
 
 ### systemd 設定ファイル
@@ -131,6 +121,7 @@ sudo ln -sf /home/pi/TweliteEnvMonitor/service/http_server.service
 sudo ln -sf /home/pi/TweliteEnvMonitor/service/shutdown_button.service
 sudo systemctl enable env_monitor.service
 sudo systemctl enable http_server.service
+sudo systemctl enable shutdown_button.service
 $ ./register_services.sh
 ```
 register_services.sh の実行結果は次のようになる。
@@ -175,7 +166,7 @@ $ cat /etc/rsyslog.conf
 # First some standard log files.  Log by facility.
 #
 #auth,authpriv.*                 /var/log/auth.log　　＜＝コメントアウト
-*.*;auth,authpriv.none          -/var/log/syslog　　　＜＝コメントアウト
+#*.*;auth,authpriv.none          -/var/log/syslog　　　＜＝コメントアウト
 #cron.*                         /var/log/cron.log　　＜＝コメントアウト
 #daemon.*                       -/var/log/daemon.log　＜＝コメントアウト
 kern.*                          -/var/log/kern.log
