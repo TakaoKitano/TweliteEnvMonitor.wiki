@@ -30,7 +30,7 @@ https://mono-wireless.com/jp/products/MoNoStick/index.html
 https://mono-wireless.com/jp/products/TWE-APPS/LiteProg/index.html
 TWE-Programmer_0_3_7_5.zip をダウンロード  
 
-![](https://raw.githubusercontent.com/wiki/TakaoKitano/TweliteEnvMonitor.wiki/images/twelite_programer.png)
+![twelite programmer](https://github.com/TakaoKitano/TweliteEnvMonitor/wiki/images/twelite_programer.png)
 
 ### 親機、中継機のソフトウェア
 
