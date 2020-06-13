@@ -17,7 +17,7 @@ https://mono-wireless.com/jp/products/TWE-APPS/App_pal/download.html
 https://mono-wireless.com/jp/products/TWE-APPS/App_pal/firmware/App_PAL_bin_1_0_2.zip
 
 書き換えを行う場合は、USB接続のライターが必要。
-https://mono-wireless.com/jp/products/TWE-LITE-R/index.html
+https://mono-wireless.com/jp/products/TWE-LITE-R/twelite-r1/index.html
 
 ## 親機、中継機　MONO Stick RED
 
