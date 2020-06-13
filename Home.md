@@ -1,10 +1,23 @@
 # システム構成
 
-## PAL APP version 1.0.2
-https://mono-wireless.com/jp/products/TWE-APPS/App_pal/download.html
 
-## センサー　環境センサーパル　AMBIENT SENSE PAL
+## 子機センサー　環境センサーパル　AMBIENT SENSE PAL
+
+通信モジュール、センサー素子、電池ソケット、ケースなどがあらかじめ用意されているので、購入してすぐに使うことが出来る。
+
 https://mono-wireless.com/jp/products/twelite-pal/sense/amb-pal.html
+
+数年前はこういう製品は用意されていなかったので、Twelite DIP, センサー素子、電池ソケット、ケースなどを自分で用意して組み立てないといけなかった。どのサイズのケースが良いかタカチの製品を秋葉原で各種買い込んで試したりした。温度センサーとして ADT7410 を秋月で買って I2C 接続したら、twelite のファームウェアが one shot mode の動作に対応してなくて、泣きながらソースコード変更してビルドした。電池ケース買ってきて 単三電池だと動くのに、CR2032 接続したら動かなくて悩んだ。こういう場合はキャパシタかまさないといけないことを学んだ。
+
+### 子機用ソフトウェア
+
+購入時に書き込まれているので古いバージョンのものを購入しない限り、書き換える必要はない。
+
+https://mono-wireless.com/jp/products/TWE-APPS/App_pal/download.html
+https://mono-wireless.com/jp/products/TWE-APPS/App_pal/firmware/App_PAL_bin_1_0_2.zip
+
+書き換えを行う場合は、USB接続のライターが必要。
+https://mono-wireless.com/jp/products/TWE-LITE-R/index.html
 
 ## 親機、中継機　MONO Stick RED
 
