@@ -9,7 +9,7 @@ Linux であればほぼなんでも構わないが、24時間常時起動が必
 
 [https://www.raspberrypi.org/downloads/raspberry-pi-os/](https://www.raspberrypi.org/downloads/raspberry-pi-os/)
 
-![](https://github.com/TakaoKitano/TweliteEnvMonitor/blob/master/images/Win32DiskImager.png?raw=true)
+![Win32DiskImager](https://github.com/TakaoKitano/TweliteEnvMonitor/wiki/images/Win32DiskImager.png)
 
 ## step by step setup
 
