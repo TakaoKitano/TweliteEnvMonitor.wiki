@@ -142,12 +142,12 @@ Created symlink /etc/systemd/system/multi-user.target.wants/shutdown_button.serv
 ```
 
 ### ambient.io へのデータアップロードスクリプト
-1分間に一度起動するように設定。
+12分に一度起動するように設定。
 アップロードしたデータは https://ambidata.io/ch/channel.html?id=チャンネルID でみることが出来る
 
 ```
 $ crontab -e 
-* * * * * /home/pi/TweliteEnvMonitor/pubambient.py >/dev/null 2>&1
+0,12,24,36,48 * * * * /home/pi/TweliteEnvMonitor/pubambient.py >/dev/null 2>&1
 ```
 
 ## syslog への書き込みを減らす
