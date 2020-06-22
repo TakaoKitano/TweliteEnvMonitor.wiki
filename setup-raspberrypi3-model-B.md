@@ -80,9 +80,9 @@ MONOSTICK からデータを読んで、クラウドへアップロードする�
 python3-serial もこのタイミングで取得しておく。
 
 ```
-sudo apt-get update
-sudo apt-get install -y git
-sudo apt-get install -y vim
+sudo apt update
+sudo apt install -y git
+sudo apt install -y vim
 ```
 
 ## 制御スクリプトで使うライブラリをインストール
@@ -91,8 +91,8 @@ sudo apt-get install -y vim
 * python3-rpi.gpio : シャットダウンボタン制御の GPIO アクセスのため
 
 ```
-sudo apt-get install -y python3-serial
-sudo apt-get install -y python3-rpi.gpio
+sudo apt install -y python3-serial
+sudo apt install -y python3-rpi.gpio
 ```
 
 ## スクリプト設定
